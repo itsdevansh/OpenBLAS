@@ -52,6 +52,9 @@ char *gotoblas_corename(void) {
 
 #ifdef _AIX
 #include <sys/systemcfg.h>
+#ifndef POWER_11
+#define POWER_11 0x80000
+#endif
 
 static int cpuid(void)
 {

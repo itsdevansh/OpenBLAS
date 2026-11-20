@@ -3,6 +3,8 @@
 # Checking cross compile
 hostos=`uname -s | sed -e 's/\-.*//'`
 hostarch=`uname -m | sed -e 's/i.86/x86/'`
+# IBM i PASE reports OS400 but runs AIX binaries
+[ "$hostos" = "OS400" ] && hostos=AIX
 if [ "$hostos" = "AIX" ] || [ "$hostos" = "SunOS" ]; then
     hostarch=`uname -p`
 fi

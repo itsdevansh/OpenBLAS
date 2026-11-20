@@ -5,6 +5,8 @@
 
 # Checking cross compile
 $hostos   = `uname -s | sed -e s/\-.*//`;    chop($hostos);
+# IBM i PASE reports OS400 but runs AIX binaries
+$hostos = "AIX" if ($hostos eq "OS400");
 $hostarch = `uname -m | sed -e s/i.86/x86/`;
 $hostarch = `uname -p` if ($hostos eq "AIX" || $hostos eq "SunOS");
 chop($hostarch);
